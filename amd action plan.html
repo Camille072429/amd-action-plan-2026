@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="American Dream Motors internal car sales lead generation and engagement action plan."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Car Sales Lead Generation &amp; Engagement Action Plan</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#0f172a',
+              paper: '#f6f7fb',
+              brand: {
+                50: '#fff7ed',
+                100: '#ffedd5',
+                500: '#f97316',
+                600: '#ea580c',
+                700: '#c2410c',
+              },
+            },
+            boxShadow: {
+              card: '0 18px 45px -30px rgba(15, 23, 42, 0.35)',
+              lift: '0 26px 65px -32px rgba(15, 23, 42, 0.45)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+      @layer base {
+        body {
+          @apply bg-paper text-slate-700 antialiased selection:bg-brand-100 selection:text-brand-700;
+        }
+
+        button,
+        a {
+          -webkit-tap-highlight-color: transparent;
+        }
+      }
+
+      @layer components {
+        .section-card {
+          @apply overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lift;
+        }
+
+        .section-toggle {
+          @apply flex w-full items-start gap-4 px-5 py-5 text-left outline-none transition hover:bg-slate-50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500 sm:gap-5 sm:px-7 sm:py-6;
+        }
+
+        .section-number {
+          @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-sm font-extrabold tracking-widest text-white shadow-lg shadow-slate-950/10;
+        }
+
+        .action-item {
+          @apply flex gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4;
+        }
+
+        .action-icon {
+          @apply mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 shadow-sm ring-1 ring-slate-200;
+        }
+
+        .filter-button {
+          @apply rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-500 outline-none transition hover:bg-white hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-brand-500;
+        }
+
+        .filter-button[aria-pressed='true'] {
+          @apply bg-white text-slate-950 shadow-sm ring-1 ring-slate-200;
+        }
+
+        .nav-link {
+          @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-950;
+        }
+
+        .nav-link.is-active {
+          @apply bg-slate-950 text-white shadow-lg shadow-slate-950/10;
+        }
+
+        .eyebrow {
+          @apply text-xs font-extrabold uppercase tracking-[0.19em] text-brand-600;
+        }
+      }
+
+      .section-card[data-collapsed='true'] .section-content {
+        display: none;
+      }
+
+      .section-card[data-collapsed='true'] .chevron {
+        transform: rotate(-90deg);
+      }
+
+      .section-card[data-complete='true'] {
+        border-color: rgb(134 239 172);
+      }
+
+      .section-card[data-complete='true'] .section-number {
+        background: rgb(22 163 74);
+      }
+
+      .section-card[hidden] {
+        display: none;
+      }
+
+      .hero-grid {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 38px 38px;
+        mask-image: linear-gradient(to bottom, black, transparent);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
+      @media print {
+        body {
+          background: white !important;
+        }
+
+        #sidebar,
+        #action-bar,
+        .complete-control,
+        .chevron {
+          display: none !important;
+        }
+
+        #page-shell {
+          display: block !important;
+        }
+
+        #content {
+          max-width: none !important;
+          padding: 0 !important;
+        }
+
+        .section-card {
+          break-inside: avoid;
+          box-shadow: none !important;
+          margin-bottom: 14px !important;
+        }
+
+        .section-content {
+          display: block !important;
+        }
+
+        .hero-print {
+          border-radius: 18px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="fixed left-4 top-4 z-50 -translate-y-24 rounded-lg bg-white px-4 py-2 font-bold text-slate-950 shadow-xl transition focus:translate-y-0"
+    >
+      Skip to action plan
+    </a>
+
+    <div id="page-shell" class="min-h-screen lg:grid lg:grid-cols-[270px_minmax(0,1fr)]">
+      <aside
+        id="sidebar"
+        class="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r"
+      >
+        <div class="flex h-full flex-col px-5 py-5 lg:px-6 lg:py-7">
+          <div class="flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3" aria-label="American Dream Motors action plan home">
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950 text-sm font-black tracking-tight text-white"
+                aria-hidden="true"
+                >ADM</span
+              >
+              <span>
+                <span class="block text-sm font-extrabold text-slate-950">Sales Ops</span>
+                <span class="block text-xs font-medium text-slate-400">Action Center</span>
+              </span>
+            </a>
+            <button
+              id="mobile-menu-button"
+              class="rounded-xl border border-slate-200 p-2 text-slate-600 lg:hidden"
+              type="button"
+              aria-expanded="false"
+              aria-controls="sidebar-nav"
+              aria-label="Toggle section navigation"
+            >
+              <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="sidebar-nav" class="hidden pt-6 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+            <p class="mb-3 px-3 text-[10px] font-extrabold uppercase tracking-[0.22em] text-slate-400">
+              Operating plan
+            </p>
+            <nav class="space-y-1" aria-label="Action plan sections">
+              <a class="nav-link is-active" href="#overview" data-nav="overview">
+                <span class="h-2 w-2 rounded-full bg-current opacity-60"></span>Overview
+              </a>
+              <a class="nav-link" href="#media-vault" data-nav="media-vault">
+                <span class="font-mono text-xs opacity-50">01</span>Media &amp; inventory
+              </a>
+              <a class="nav-link" href="#lead-follow-up" data-nav="lead-follow-up">
+                <span class="font-mono text-xs opacity-50">02</span>Lead follow-up
+              </a>
+              <a class="nav-link" href="#social-media" data-nav="social-media">
+                <span class="font-mono text-xs opacity-50">03</span>Social media
+              </a>
+              <a class="nav-link" href="#marketplace" data-nav="marketplace">
+                <span class="font-mono text-xs opacity-50">04</span>Marketplace blitz
+              </a>
+              <a class="nav-link" href="#sales-strategies" data-nav="sales-strategies">
+                <span class="font-mono text-xs opacity-50">05</span>Sales strategies
+              </a>
+            </nav>
+
+            <div class="mt-auto hidden rounded-2xl bg-slate-950 p-4 text-white lg:block">
+              <div class="mb-3 flex items-center justify-between text-xs font-bold">
+                <span>Team readiness</span>
+                <span id="sidebar-progress-label">0%</span>
+              </div>
+              <div class="h-1.5 overflow-hidden rounded-full bg-white/15">
+                <div
+                  id="sidebar-progress"
+                  class="h-full w-0 rounded-full bg-brand-500 transition-all duration-500"
+                ></div>
+              </div>
+              <p class="mt-3 text-xs leading-5 text-slate-400">
+                Mark sections ready as the team reviews each operating lane.
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <div id="content" class="mx-auto max-w-[1480px] px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 xl:px-12">
+          <header
+            id="overview"
+            class="hero-print relative isolate overflow-hidden rounded-[2rem] bg-slate-950 px-6 py-8 text-white shadow-2xl shadow-slate-950/20 sm:px-9 sm:py-10 xl:px-12 xl:py-12"
+          >
+            <div class="hero-grid absolute inset-0 -z-10 opacity-70"></div>
+            <div
+              class="absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl"
+            ></div>
+
+            <div class="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
+              <div class="max-w-4xl">
+                <div class="mb-5 flex flex-wrap items-center gap-3">
+                  <span
+                    class="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-3.5 py-2 text-xs font-extrabold text-emerald-300 ring-1 ring-inset ring-emerald-400/25"
+                  >
+                    <span class="relative flex h-2 w-2" aria-hidden="true">
+                      <span
+                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+                      ></span>
+                      <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    Campaign Active &amp; Live
+                  </span>
+                  <span class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400"
+                    >Internal sales playbook</span
+                  >
+                </div>
+                <h1 class="max-w-4xl text-3xl font-black leading-[1.04] tracking-[-0.04em] sm:text-5xl xl:text-6xl">
+                  Car Sales Lead Generation
+                  <span class="text-brand-500">&amp; Engagement</span> Action Plan
+                </h1>
+                <p class="mt-5 max-w-2xl text-base font-medium leading-7 text-slate-300 sm:text-lg">
+                  Standard Operating Procedures &amp; Outreach Strategy
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 xl:w-[380px]">
+                <div class="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 sm:p-4">
+                  <p class="text-2xl font-black text-white">5</p>
+                  <p class="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Sales lanes
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 sm:p-4">
+                  <p class="text-2xl font-black text-white">3</p>
+                  <p class="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Follow-ups
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 sm:p-4">
+                  <p class="text-2xl font-black text-white">1–2</p>
+                  <p class="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Reels / week
+                  </p>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section id="action-bar" class="sticky top-3 z-30 mt-5">
+            <div
+              class="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-xl shadow-slate-950/5 backdrop-blur-xl md:flex-row md:items-center md:justify-between"
+            >
+              <div class="flex items-center gap-2 overflow-x-auto rounded-xl bg-slate-100 p-1" role="group" aria-label="Filter plan sections">
+                <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All lanes</button>
+                <button class="filter-button" type="button" data-filter="daily" aria-pressed="false">Daily</button>
+                <button class="filter-button" type="button" data-filter="weekly" aria-pressed="false">Weekly</button>
+                <button class="filter-button" type="button" data-filter="reference" aria-pressed="false">Reference</button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="mr-auto flex items-center gap-2 px-2 md:mr-3">
+                  <div class="h-2 w-20 overflow-hidden rounded-full bg-slate-200 sm:w-28">
+                    <div id="top-progress" class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-500"></div>
+                  </div>
+                  <span id="top-progress-label" class="whitespace-nowrap text-xs font-extrabold text-slate-500"
+                    >0 of 5 ready</span
+                  >
+                </div>
+                <button
+                  id="toggle-all"
+                  type="button"
+                  class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-extrabold text-slate-600 transition hover:border-slate-300 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  Collapse all
+                </button>
+                <button
+                  id="print-plan"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-3 py-2 text-xs font-extrabold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" />
+                  </svg>
+                  <span class="hidden sm:inline">Print plan</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div id="plan-sections" class="mt-6 space-y-5">
+            <article
+              id="media-vault"
+              class="section-card scroll-mt-28"
+              data-section="media-vault"
+              data-frequency="reference"
+              data-collapsed="false"
+              data-complete="false"
+            >
+              <button class="section-toggle" type="button" aria-expanded="true" aria-controls="media-vault-content">
+                <span class="section-number">01</span>
+                <span class="min-w-0 flex-1">
+                  <span class="eyebrow">Build buyer confidence</span>
+                  <span class="mt-1 block text-xl font-black tracking-tight text-slate-950 sm:text-2xl"
+                    >Media Vault &amp; Inventory Prep</span
+                  >
+                  <span class="mt-2 block text-sm leading-6 text-slate-500"
+                    >Make every vehicle presentation-ready before a prospect asks.</span
+                  >
+                </span>
+                <span class="chevron mt-2 shrink-0 text-slate-400 transition-transform duration-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+
+              <div id="media-vault-content" class="section-content border-t border-slate-100 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                <div class="grid gap-4 xl:grid-cols-3">
+                  <div class="action-item">
+                    <span class="action-icon" aria-hidden="true">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.5-2.5v9L15 14m-9 4h7a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="font-extrabold text-slate-950">Full Media Capture Protocols</h3>
+                      <p class="mt-1 text-sm leading-6 text-slate-600">
+                        Mandatory photo and video collection for every car:
+                        <strong>exterior, interior, undercarriage, and engine cold start / startup.</strong>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="action-item">
+                    <span class="action-icon" aria-hidden="true">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v6h6M9 13h6M9 17h6" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="font-extrabold text-slate-950">Vehicle Fact Sheets</h3>
+                      <p class="mt-1 text-sm leading-6 text-slate-600">
+                        Prepare detailed specs, mileage, condition reports, and the strongest selling points for each unit.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="action-item">
+                    <span class="action-icon" aria-hidden="true">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m3 7 9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="font-extrabold text-slate-950">Customer Info Fulfillment</h3>
+                      <p class="mt-1 text-sm leading-6 text-slate-600">
+                        Immediately dispatch the full media package by email or SMS whenever a prospect requests information.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.3 4.2 2.7 18a2 2 0 0 0 1.8 3h15a2 2 0 0 0 1.8-3L13.7 4.2a2 2 0 0 0-3.4 0Z" />
+                  </svg>
+                  <div>
+                    <p class="text-sm font-extrabold">Missing-content fallback</p>
+                    <p class="mt-1 text-sm leading-6 text-amber-900/80">
+                      If requested undercarriage, cold-start, or other clips are not yet in the Drive, direct the customer to existing website photos first. Send the remaining clips as soon as they are captured.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="complete-control mt-5 flex justify-end">
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-500">
+                    <input class="section-complete h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" type="checkbox" />
+                    Mark lane reviewed
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <article
+              id="lead-follow-up"
+              class="section-card scroll-mt-28"
+              data-section="lead-follow-up"
+              data-frequency="daily"
+              data-collapsed="false"
+              data-complete="false"
+            >
+              <button class="section-toggle" type="button" aria-expanded="true" aria-controls="lead-follow-up-content">
+                <span class="section-number">02</span>
+                <span class="min-w-0 flex-1">
+                  <span class="eyebrow">Stay present, stay useful</span>
+                  <span class="mt-1 block text-xl font-black tracking-tight text-slate-950 sm:text-2xl"
+                    >Lead Follow-Up &amp; Pipeline Management</span
+                  >
+                  <span class="mt-2 block text-sm leading-6 text-slate-500"
+                    >Use a clear outreach rhythm while keeping blocked callers moving.</span
+                  >
+                </span>
+                <span class="chevron mt-2 shrink-0 text-slate-400 transition-transform duration-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+
+              <div id="lead-follow-up-content" class="section-content border-t border-slate-100 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                <div class="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+                  <div>
+                    <h3 class="text-sm font-extrabold uppercase tracking-[0.15em] text-slate-400">Follow-up timeline</h3>
+                    <div class="relative mt-5 space-y-5 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-px before:bg-slate-200">
+                      <div class="relative flex gap-4">
+                        <span class="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500 text-xs font-black text-white ring-4 ring-white">03</span>
+                        <div class="pt-1">
+                          <h4 class="font-extrabold text-slate-950">Day 3 Follow-Up</h4>
+                          <p class="mt-1 text-sm text-slate-600">Friendly check-in and a relevant vehicle feature highlight.</p>
+                        </div>
+                      </div>
+                      <div class="relative flex gap-4">
+                        <span class="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-950 text-xs font-black text-white ring-4 ring-white">07</span>
+                        <div class="pt-1">
+                          <h4 class="font-extrabold text-slate-950">Day 7 Follow-Up</h4>
+                          <p class="mt-1 text-sm text-slate-600">Deep-value outreach with useful detail and a clear next step.</p>
+                        </div>
+                      </div>
+                      <div class="relative flex gap-4">
+                        <span class="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-black text-slate-600 ring-4 ring-white">7+</span>
+                        <div class="pt-1">
+                          <h4 class="font-extrabold text-slate-950">Post-Day 7 Extended Nurture</h4>
+                          <p class="mt-1 text-sm text-slate-600">Continue long-term, periodic check-ins without crowding the buyer.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-950 p-5 text-white sm:p-6">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-brand-400" aria-hidden="true">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4a3 3 0 0 1-3 3C9.7 21 3 14.3 3 6a3 3 0 0 1 3-3Z" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">Recovery path</p>
+                        <h3 class="mt-0.5 font-extrabold">Unreachable / Call-Blocked Leads</h3>
+                      </div>
+                    </div>
+                    <p class="mt-4 text-sm leading-6 text-slate-300">
+                      When iPhone screening or unknown-caller blocking stops a call, keep the opportunity moving through written channels.
+                    </p>
+                    <ul class="mt-4 space-y-3 text-sm">
+                      <li class="flex gap-3">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"></span>
+                        <span><strong class="text-white">Email dispatch:</strong> send vehicle specs, photo packages, and cold-start videos.</span>
+                      </li>
+                      <li class="flex gap-3">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"></span>
+                        <span><strong class="text-white">Callback request:</strong> ask for their best callback number and preferred contact window.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="complete-control mt-5 flex justify-end">
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-500">
+                    <input class="section-complete h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" type="checkbox" />
+                    Mark lane reviewed
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <article
+              id="social-media"
+              class="section-card scroll-mt-28"
+              data-section="social-media"
+              data-frequency="weekly"
+              data-collapsed="false"
+              data-complete="false"
+            >
+              <button class="section-toggle" type="button" aria-expanded="true" aria-controls="social-media-content">
+                <span class="section-number">03</span>
+                <span class="min-w-0 flex-1">
+                  <span class="eyebrow">Turn inventory into attention</span>
+                  <span class="mt-1 block text-xl font-black tracking-tight text-slate-950 sm:text-2xl"
+                    >Social Media &amp; Brand Engagement</span
+                  >
+                  <span class="mt-2 block text-sm leading-6 text-slate-500"
+                    >Publish useful, high-quality content on a repeatable cadence.</span
+                  >
+                </span>
+                <span class="chevron mt-2 shrink-0 text-slate-400 transition-transform duration-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+
+              <div id="social-media-content" class="section-content border-t border-slate-100 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                <div class="grid gap-4 md:grid-cols-3">
+                  <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-emerald-700">Current status</p>
+                    <p class="mt-2 font-extrabold leading-6 text-emerald-950">
+                      Pre-edited videos and media assets are ready for distribution.
+                    </p>
+                  </div>
+                  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-slate-400">Posting cadence</p>
+                    <p class="mt-2 text-3xl font-black tracking-tight text-slate-950">1–2 <span class="text-base text-slate-500">/ week</span></p>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">
+                      High-quality videos or reels: walkarounds, website booking guides, and engine-sound clips.
+                    </p>
+                  </div>
+                  <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-slate-400">Target engagement</p>
+                    <p class="mt-2 font-extrabold leading-6 text-slate-950">
+                      Drive website bookings and meaningful social interaction.
+                    </p>
+                    <div class="mt-4 flex gap-2">
+                      <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-200">Bookings</span>
+                      <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-slate-500 ring-1 ring-slate-200">Replies</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="sample-video-showcase"
+                  class="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 text-white shadow-xl shadow-slate-950/10"
+                >
+                  <div class="flex flex-col gap-4 border-b border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-lg shadow-brand-500/20" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 8 6 4-6 4V8ZM4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-400">Finished Sample Videos</p>
+                        <h3 class="mt-1 text-lg font-black tracking-tight text-white">Team Content Benchmark</h3>
+                      </div>
+                    </div>
+                    <span class="w-fit rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-300 ring-1 ring-inset ring-white/10">
+                      Review before filming
+                    </span>
+                  </div>
+
+                  <div class="grid gap-px bg-white/10 lg:grid-cols-3">
+                    <div class="flex flex-col bg-slate-950 p-5 sm:p-6">
+                      <span class="text-2xl" aria-hidden="true">📹</span>
+                      <p class="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Sample Reel 1</p>
+                      <h4 class="mt-1 font-extrabold leading-6 text-white">Vehicle Walkaround &amp; Feature Highlights</h4>
+                      <span
+                        class="mt-5 inline-flex w-fit cursor-not-allowed rounded-xl bg-white/5 px-3.5 py-2 text-xs font-extrabold text-slate-500 ring-1 ring-inset ring-white/10"
+                        aria-disabled="true"
+                        title="Add the finished Walkaround Reel URL"
+                      >
+                        Link pending
+                      </span>
+                    </div>
+
+                    <div class="flex flex-col bg-slate-950 p-5 sm:p-6">
+                      <span class="text-2xl" aria-hidden="true">🔊</span>
+                      <p class="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">Sample Reel 2</p>
+                      <h4 class="mt-1 font-extrabold leading-6 text-white">Cold Start &amp; Engine Sound Clip</h4>
+                      <span
+                        class="mt-5 inline-flex w-fit cursor-not-allowed rounded-xl bg-white/5 px-3.5 py-2 text-xs font-extrabold text-slate-500 ring-1 ring-inset ring-white/10"
+                        aria-disabled="true"
+                        title="Add the finished Cold Start Reel URL"
+                      >
+                        Link pending
+                      </span>
+                    </div>
+
+                    <div class="flex flex-col bg-slate-900 p-5 sm:p-6">
+                      <span class="text-2xl" aria-hidden="true">🌐</span>
+                      <p class="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-400">Sample Reel 3 · Ready</p>
+                      <h4 class="mt-1 font-extrabold leading-6 text-white">Website Booking &amp; How-To Guide</h4>
+                      <a
+                        href="https://drive.google.com/file/d/152wl5HYBD9JNN_YxeXRlRIugvsUomeX6/view?usp=drive_link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-extrabold text-white shadow-lg shadow-brand-500/20 transition hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                      >
+                        <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5v14l11-7L8 5Z" />
+                        </svg>
+                        Play Booking Guide
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-3 bg-brand-500/10 px-5 py-4 text-sm leading-6 text-slate-300 sm:px-6">
+                    <span class="shrink-0 text-lg" aria-hidden="true">💡</span>
+                    <p>
+                      <strong class="text-white">Team Note:</strong>
+                      These videos serve as the benchmark for framing, audio quality, and Call-to-Action placement. Review them before filming new inventory.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="complete-control mt-5 flex justify-end">
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-500">
+                    <input class="section-complete h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" type="checkbox" />
+                    Mark lane reviewed
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <article
+              id="marketplace"
+              class="section-card scroll-mt-28"
+              data-section="marketplace"
+              data-frequency="weekly"
+              data-collapsed="false"
+              data-complete="false"
+            >
+              <button class="section-toggle" type="button" aria-expanded="true" aria-controls="marketplace-content">
+                <span class="section-number">04</span>
+                <span class="min-w-0 flex-1">
+                  <span class="eyebrow">Own the local feed</span>
+                  <span class="mt-1 block text-xl font-black tracking-tight text-slate-950 sm:text-2xl"
+                    >Local Outreach &amp; Targeted Marketplace Blitz</span
+                  >
+                  <span class="mt-2 block text-sm leading-6 text-slate-500"
+                    >Put complete inventory in front of local, high-intent communities.</span
+                  >
+                </span>
+                <span class="chevron mt-2 shrink-0 text-slate-400 transition-transform duration-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+
+              <div id="marketplace-content" class="section-content border-t border-slate-100 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                <div class="grid gap-4 md:grid-cols-2">
+                  <div class="action-item">
+                    <span class="action-icon" aria-hidden="true">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16l-1-5H5l-1 5Zm1 0v9h14v-9M9 19v-5h6v5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-brand-600">Facebook Marketplace</p>
+                      <h3 class="mt-1 font-extrabold text-slate-950">Post the complete inventory</h3>
+                      <p class="mt-1 text-sm leading-6 text-slate-600">
+                        Publish every listing with full vehicle details and transparent pricing.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="action-item">
+                    <span class="action-icon" aria-hidden="true">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-brand-600">Regional targeting</p>
+                      <h3 class="mt-1 font-extrabold text-slate-950">Expand into relevant communities</h3>
+                      <p class="mt-1 text-sm leading-6 text-slate-600">
+                        Share listings in local Virginia (VA) and USAA-area car groups, enthusiast pages, and buy/sell boards.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="complete-control mt-5 flex justify-end">
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-500">
+                    <input class="section-complete h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" type="checkbox" />
+                    Mark lane reviewed
+                  </label>
+                </div>
+              </div>
+            </article>
+
+            <article
+              id="sales-strategies"
+              class="section-card scroll-mt-28"
+              data-section="sales-strategies"
+              data-frequency="daily"
+              data-collapsed="false"
+              data-complete="false"
+            >
+              <button class="section-toggle" type="button" aria-expanded="true" aria-controls="sales-strategies-content">
+                <span class="section-number">05</span>
+                <span class="min-w-0 flex-1">
+                  <span class="eyebrow">Compound the basics</span>
+                  <span class="mt-1 block text-xl font-black tracking-tight text-slate-950 sm:text-2xl"
+                    >Bonus High-Impact Sales Strategies</span
+                  >
+                  <span class="mt-2 block text-sm leading-6 text-slate-500"
+                    >Add focused daily and weekly plays that create more conversations.</span
+                  >
+                </span>
+                <span class="chevron mt-2 shrink-0 text-slate-400 transition-transform duration-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+
+              <div id="sales-strategies-content" class="section-content border-t border-slate-100 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  <div class="rounded-2xl bg-slate-950 p-5 text-white">
+                    <span class="text-2xl font-black text-brand-500">01</span>
+                    <h3 class="mt-3 font-extrabold">Hot Lead Prioritization</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-300">Call fresh, actively responding leads first every day.</p>
+                  </div>
+                  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-2xl font-black text-brand-500">02</span>
+                    <h3 class="mt-3 font-extrabold text-slate-950">SMS Follow-Up Automation</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Pair fast text check-ins with email outreach for higher open rates.</p>
+                  </div>
+                  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-2xl font-black text-brand-500">03</span>
+                    <h3 class="mt-3 font-extrabold text-slate-950">Deal Highlights</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Publish a weekly “Vehicle of the Week” or price-drop announcement.</p>
+                  </div>
+                  <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                    <span class="text-2xl font-black text-brand-500">04</span>
+                    <h3 class="mt-3 font-extrabold text-slate-950">Social Proof</h3>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Share customer delivery photos and testimonials consistently.</p>
+                  </div>
+                </div>
+
+                <div class="complete-control mt-5 flex justify-end">
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-slate-500">
+                    <input class="section-complete h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" type="checkbox" />
+                    Mark lane reviewed
+                  </label>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div
+            id="empty-state"
+            class="mt-6 hidden rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"
+          >
+            <p class="font-extrabold text-slate-950">No lanes match this view.</p>
+            <button class="mt-3 text-sm font-bold text-brand-600 hover:text-brand-700" type="button" data-reset-filter>
+              Show the full plan
+            </button>
+          </div>
+
+          <footer class="flex flex-col gap-2 px-2 py-10 text-xs font-medium text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>American Dream Motors · Internal Sales Operations</p>
+            <p>Use customer-facing pricing and availability only with Ahmad’s approval.</p>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl bg-slate-950 px-4 py-3 text-sm font-bold text-white opacity-0 shadow-2xl transition duration-300"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <noscript>
+      <div class="fixed inset-x-0 bottom-0 z-50 bg-amber-100 p-3 text-center text-sm font-bold text-amber-950">
+        The complete plan remains readable, but section controls require JavaScript.
+      </div>
+    </noscript>
+    <script>
+const STORAGE_KEY = 'amd-sales-action-plan-v1'
+
+const cards = [...document.querySelectorAll('.section-card')]
+const filterButtons = [...document.querySelectorAll('[data-filter]')]
+const navLinks = [...document.querySelectorAll('[data-nav]')]
+const toggleAllButton = document.querySelector('#toggle-all')
+const printButton = document.querySelector('#print-plan')
+const mobileMenuButton = document.querySelector('#mobile-menu-button')
+const sidebarNav = document.querySelector('#sidebar-nav')
+const emptyState = document.querySelector('#empty-state')
+const toast = document.querySelector('#toast')
+
+function readState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {}
+  } catch {
+    return {}
+  }
+}
+
+function writeState() {
+  const completed = cards
+    .filter((card) => card.dataset.complete === 'true')
+    .map((card) => card.dataset.section)
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ completed }))
+}
+
+function showToast(message) {
+  toast.textContent = message
+  toast.classList.remove('translate-y-4', 'opacity-0')
+  window.clearTimeout(showToast.timeout)
+  showToast.timeout = window.setTimeout(() => {
+    toast.classList.add('translate-y-4', 'opacity-0')
+  }, 1800)
+}
+
+function setCardCollapsed(card, collapsed) {
+  card.dataset.collapsed = String(collapsed)
+  card.querySelector('.section-toggle')?.setAttribute('aria-expanded', String(!collapsed))
+}
+
+function updateToggleAllLabel() {
+  const visibleCards = cards.filter((card) => !card.hidden)
+  const allCollapsed = visibleCards.length > 0 && visibleCards.every((card) => card.dataset.collapsed === 'true')
+  toggleAllButton.textContent = allCollapsed ? 'Expand all' : 'Collapse all'
+}
+
+function updateProgress() {
+  const completeCount = cards.filter((card) => card.dataset.complete === 'true').length
+  const percent = Math.round((completeCount / cards.length) * 100)
+
+  document.querySelector('#top-progress').style.width = `${percent}%`
+  document.querySelector('#top-progress-label').textContent = `${completeCount} of ${cards.length} ready`
+  document.querySelector('#sidebar-progress').style.width = `${percent}%`
+  document.querySelector('#sidebar-progress-label').textContent = `${percent}%`
+}
+
+function setComplete(card, complete, announce = false) {
+  card.dataset.complete = String(complete)
+  const checkbox = card.querySelector('.section-complete')
+  if (checkbox) checkbox.checked = complete
+  updateProgress()
+  writeState()
+
+  if (announce) {
+    const title = card.querySelector('.section-toggle span:nth-child(2) span:nth-child(2)')?.textContent.trim()
+    showToast(complete ? `${title} marked ready` : `${title} returned to review`)
+  }
+}
+
+function applyFilter(filter) {
+  cards.forEach((card) => {
+    card.hidden = filter !== 'all' && card.dataset.frequency !== filter
+  })
+
+  filterButtons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+  })
+
+  emptyState.classList.toggle('hidden', cards.some((card) => !card.hidden))
+  updateToggleAllLabel()
+}
+
+cards.forEach((card) => {
+  card.querySelector('.section-toggle')?.addEventListener('click', () => {
+    setCardCollapsed(card, card.dataset.collapsed !== 'true')
+    updateToggleAllLabel()
+  })
+
+  card.querySelector('.section-complete')?.addEventListener('change', (event) => {
+    setComplete(card, event.currentTarget.checked, true)
+  })
+})
+
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => applyFilter(button.dataset.filter))
+})
+
+document.querySelector('[data-reset-filter]')?.addEventListener('click', () => applyFilter('all'))
+
+toggleAllButton.addEventListener('click', () => {
+  const visibleCards = cards.filter((card) => !card.hidden)
+  const shouldCollapse = visibleCards.some((card) => card.dataset.collapsed !== 'true')
+  visibleCards.forEach((card) => setCardCollapsed(card, shouldCollapse))
+  updateToggleAllLabel()
+})
+
+printButton.addEventListener('click', () => window.print())
+
+mobileMenuButton.addEventListener('click', () => {
+  const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true'
+  mobileMenuButton.setAttribute('aria-expanded', String(!isOpen))
+  sidebarNav.classList.toggle('hidden', isOpen)
+  sidebarNav.classList.toggle('flex', !isOpen)
+})
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth < 1024) {
+      mobileMenuButton.setAttribute('aria-expanded', 'false')
+      sidebarNav.classList.add('hidden')
+      sidebarNav.classList.remove('flex')
+    }
+  })
+})
+
+const observedSections = [document.querySelector('#overview'), ...cards]
+const observer = new IntersectionObserver(
+  (entries) => {
+    const visibleEntry = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+    if (!visibleEntry) return
+
+    navLinks.forEach((link) => {
+      const isActive = link.dataset.nav === visibleEntry.target.id
+      link.classList.toggle('is-active', isActive)
+      if (isActive) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    })
+  },
+  { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.2, 0.5] },
+)
+
+observedSections.forEach((section) => section && observer.observe(section))
+
+const savedState = readState()
+cards.forEach((card) => {
+  setComplete(card, savedState.completed?.includes(card.dataset.section) ?? false)
+})
+updateToggleAllLabel()
+
+    </script>
+  </body>
+</html>
